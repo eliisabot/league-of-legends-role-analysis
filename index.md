@@ -288,6 +288,32 @@ I will not include total kills, deaths, or assists because these end-of-game sta
 
 ## Baseline Model
 
+For my baseline model, I decided to use logistic regression with two features: `position` and `golddiffat15`. I chose these features because I want to see how well a player's role and early gold advantage alone can predict whether their team will win.
+
+### Features and Preprocessing
+
+| Feature | Feature Type | Transformation |
+| --- | --- | --- |
+| `position` | Nominal | One-hot encoding |
+| `golddiffat15` | Quantitative | StandardScaler |
+
+My baseline model contains one nominal feature, one quantitative feature, and no ordinal features.
+
+The `position` column is nominal because mid and bot lane do not have a natural ordering, while `golddiffat15` is quantitative because it measures the difference in gold between a player and their opponent.
+
+I combined the preprocessing steps and logistic regression into a single sklearn Pipeline. I also split my data into 80% training and 20% testing by game ID using `GroupShuffleSplit` so that players from the same game would not end up in both sets.
+
+### Baseline Model Performance
+
+| Evaluation Metric | Accuracy |
+| --- | --- |
+| Training Accuracy | 65.82% |
+| Testing Accuracy | 65.47% |
+
+My baseline model had a training accuracy of 65.82% and a testing accuracy of 65.47%. I think this is a decent starting point considering that I am only using the player's position and gold difference at 15 minutes. Since my cleaned dataset has an equal number of wins and losses, the model performs better than randomly guessing.
+
+The training and testing accuracies are also very close, which suggests that my model is not overfitting much. However, gold difference alone does not capture everything that happens during the first 15 minutes. I want to see if adding other features, such as XP difference and CS difference, can improve my model.
+
 ## Final Model
 
 ## Fairness Analysis
