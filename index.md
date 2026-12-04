@@ -364,3 +364,46 @@ My final model was slightly better than my baseline model, with the testing accu
 Even though the improvement was small, the final model correctly predicted more outcomes on the testing set. The training and testing accuracies were also very close, which suggests that my model is not overfitting much.
 
 ## Fairness Analysis
+
+For my fairness analysis, I wanted to see whether my final model is better at predicting game outcomes for mid lane players or bot lane players.
+
+- **Group X:** Mid lane players
+- **Group Y:** Bot lane players
+- **Evaluation Metric:** Accuracy
+
+I chose accuracy because I want to see how often my model correctly predicts wins and losses for each role.
+
+**Null Hypothesis:** My model performs equally well for mid and bot lane players, and prediction correctness is exchangeable between roles within games.
+
+**Alternative Hypothesis:** My model has different accuracies for mid and bot lane players.
+
+**Test Statistic:** Absolute difference in accuracy between mid and bot lane players.
+
+**Significance Level:** 0.05
+
+### Permutation Test
+
+I performed 1,000 permutations by randomly swapping mid and bot lane labels within selected games while keeping the predictions and actual outcomes unchanged.
+
+| Position | Accuracy |
+| --- | --- |
+| Mid Lane | 66.38% |
+| Bot Lane | 65.54% |
+
+**Observed Test Statistic:** 0.00846
+
+**P-value:** 0.5255
+
+<iframe
+    src="fairness_test.html"
+    width="800"
+    height="600"
+    frameborder="0"
+></iframe>
+
+### Conclusion
+
+After running 1,000 permutations, I got a p-value of 0.5255. Since this is greater than my significance level of 0.05, I fail to reject the null hypothesis.
+
+My model was slightly more accurate for mid lane players than bot lane players, but the difference was less than one percentage point. Based on my permutation test, there isn't enough evidence to say that my model performs better for one role than the other.
+
