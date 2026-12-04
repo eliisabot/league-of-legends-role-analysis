@@ -249,7 +249,7 @@ I performed a permutation test by randomly swapping the mid and bot lane gold ad
 **P-value:** 0.305
 
 <iframe
-  src="assets/hypothesis_test.html"
+  src="hypothesis_test.html"
   width="800"
   height="600"
   frameborder="0"
