@@ -142,8 +142,85 @@ Both mid and bot laners win more often when they are ahead in gold at 15 minutes
 However, the difference between the two win rates is only 0.64 percentage points. I want to investigate whether this difference is statistically significant or if it could simply be due to random chance.
 
 
-
 ## Assessment of Missingness
+
+### NMAR Analysis
+
+I don't believe that `golddiffat15` is NMAR (Not Missing At Random). From my earlier data cleaning, I found that every match record labeled as partial was missing its 15-minute statistics, while complete records had all of these statistics available.
+
+I think this has more to do with how the match data was collected than how well a player performed. For example, certain leagues may not have access to the same data collection tools as other leagues.
+
+Since the missingness can be explained by an existing column, `datacompleteness`, I believe that `golddiffat15` is more likely MAR (Missing At Random) than NMAR. However, having more information about how each league collects its match statistics would help explain why certain records are incomplete.
+
+### Missingness Dependency
+
+I investigated whether the missingness of `golddiffat15` depends on three other variables: league, game duration, and which side wins the game.
+
+Since each game contains multiple player observations, I grouped the data by `gameid` before running my permutation tests. I found that gold difference was either missing for all analyzed players in a game or recorded for all of them. Because of this, I shuffled missingness across games rather than individual players.
+
+For each test, I ran 1,000 permutations using a significance level of 0.05.
+
+#### 1. Does Missingness Depend on League?
+
+One thing that stood out to me was that some leagues, such as LPL and LDL, were missing all of their gold difference statistics at 15 minutes, while most other leagues had no missing values at all.
+
+- **Null Hypothesis:** The missingness of `golddiffat15` does not depend on league.
+- **Alternative Hypothesis:** The missingness of `golddiffat15` depends on league.
+- **Test Statistic:** Total Variation Distance (TVD) between the distribution of leagues when gold difference is missing and when it is not missing.
+- **Significance Level:** 0.05
+- **Observed Statistic:** 0.9926
+- **Empirical P-value:** 0.000
+
+<iframe src="missingness_league.html" width="100%" height="500" frameborder="0"></iframe>
+
+After running 1,000 permutations, none of the simulated TVDs were as large as my observed TVD of 0.9926. Since my empirical p-value is below my significance level of 0.05, I reject the null hypothesis.
+
+There is strong evidence that the missingness of `golddiffat15` depends on league. This supports what I noticed earlier about certain leagues having completely missing gold difference statistics.
+
+#### 2. Does Missingness Depend on Game Duration?
+
+I originally expected game duration to have little to do with whether gold difference was recorded. I wanted to investigate whether this was actually the case.
+
+- **Null Hypothesis:** The missingness of `golddiffat15` does not depend on game duration.
+- **Alternative Hypothesis:** The missingness of `golddiffat15` depends on game duration.
+- **Test Statistic:** Absolute difference in mean game duration between games with and without missing gold difference statistics.
+- **Significance Level:** 0.05
+- **Observed Statistic:** 46.19 seconds
+- **Empirical P-value:** 0.000
+
+<iframe src="missingness_duration.html" width="100%" height="500" frameborder="0"></iframe>
+
+Games with missing gold difference statistics were about 46 seconds shorter on average than games without missing values.
+
+None of the 1,000 simulated differences were as large as my observed difference. Since my empirical p-value is below 0.05, I reject the null hypothesis.
+
+One possible explanation is that different leagues have different average game durations. Since I already found that missingness depends on league, this relationship could also be related to league rather than game duration itself.
+
+#### 3. Does Missingness Depend on Which Side Wins?
+
+I would not expect the winning side to affect whether gold difference statistics are recorded.
+
+- **Null Hypothesis:** The missingness of `golddiffat15` does not depend on whether the blue side wins.
+- **Alternative Hypothesis:** The missingness of `golddiffat15` depends on whether the blue side wins.
+- **Test Statistic:** Absolute difference in blue side win rates between games with and without missing gold difference statistics.
+- **Significance Level:** 0.05
+- **Observed Statistic:** 0.0132
+- **Empirical P-value:** 0.277
+
+<iframe src="missingness_side.html" width="100%" height="500" frameborder="0"></iframe>
+
+After running 1,000 permutations, I obtained an empirical p-value of 0.277. The observed difference in blue side win rates between games with and without missing gold difference statistics was only about 1.32 percentage points.
+
+Since my p-value is greater than my significance level of 0.05, I fail to reject the null hypothesis. There is not enough evidence to suggest that the missingness of `golddiffat15` depends on which side wins the game.
+
+### Missingness Conclusion
+
+Based on my permutation tests, I found strong evidence that the missingness of `golddiffat15` is associated with league and game duration, but I did not find significant evidence that it depends on which side wins.
+
+I believe that `golddiffat15` is likely MAR because its missingness can be partially explained by other observed columns, particularly league. However, my tests cannot completely rule out NMAR.
+
+This is important for my research question because removing rows with missing gold difference statistics excludes certain leagues entirely. As a result, my comparison of mid and bot lane performance may not be representative of all professional League of Legends games.
+
 
 ## Hypothesis Testing
 
