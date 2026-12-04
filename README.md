@@ -2,7 +2,7 @@
 title: "Bot or Mid: Which Role Carries More Often in Professional League of Legends?"
 ---
 
-**By: [Eric Li]**
+**By: Eric Li**
 
 ## Introduction
 
