@@ -222,7 +222,47 @@ I believe that `golddiffat15` is likely MAR because its missingness can be parti
 This is important for my research question because removing rows with missing gold difference statistics excludes certain leagues entirely. As a result, my comparison of mid and bot lane performance may not be representative of all professional League of Legends games.
 
 
+
 ## Hypothesis Testing
+
+Now that I have explored the dataset and investigated its missingness, I want to determine whether having an early gold advantage in mid lane or bot lane is more strongly associated with winning a game.
+
+**Null Hypothesis:** The win rates of teams with a gold advantage at 15 minutes are the same for mid and bot lane.
+
+**Alternative Hypothesis:** The win rates of teams with a gold advantage at 15 minutes are different between mid and bot lane.
+
+**Test Statistic:** The absolute difference in win rates between teams with a positive gold difference at 15 minutes in mid lane and bot lane.
+
+I chose this test statistic because it directly measures how differently an early gold advantage in each role is associated with winning. I am using an absolute difference because I want to investigate whether either role has a stronger association with winning, rather than assuming one role is more influential.
+
+**Significance Level:** 0.05
+
+I performed a permutation test by randomly swapping the mid and bot lane gold advantage indicators within each game while keeping the game outcomes unchanged. This preserves the relationship between players participating in the same game. Under the null assumption that the two roles' gold advantage indicators are exchangeable within games, I generated an empirical distribution of the absolute difference in win rates using 1,000 permutations.
+
+| Position | Win Rate When Ahead at 15 Minutes |
+| --- | --- |
+| Mid Lane | 66.08% |
+| Bot Lane | 65.44% |
+
+**Observed Test Statistic:** 0.00643
+
+**P-value:** 0.305
+
+<iframe
+  src="assets/hypothesis_test.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+### Conclusion
+
+After performing 1,000 permutations, I obtained a p-value of 0.305 and an observed test statistic of approximately 0.00643. Since the p-value is greater than my significance level of 0.05, I fail to reject the null hypothesis.
+
+Although teams with a gold advantage in mid lane at 15 minutes had a slightly higher win rate (66.08%) than teams with a gold advantage in bot lane (65.44%), there is insufficient statistical evidence to conclude that an early gold advantage in either role is more strongly associated with winning.
+
+This suggests that the observed difference could be explained by random variation under the permutation test's null assumption. However, this does not prove that both roles are equally influential.
+
 
 ## Framing a Prediction Problem
 
