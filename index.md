@@ -316,4 +316,51 @@ The training and testing accuracies are also very close, which suggests that my 
 
 ## Final Model
 
+For my final model, I wanted to see if adding more information about a player's early-game performance could improve my predictions. My baseline model only looked at position and gold difference, but being ahead in gold isn't the only way a player can gain an advantage over their opponent.
+
+### Feature Engineering
+
+The two new features I decided to add were:
+
+- **`xpdiffat15` (Experience Difference at 15 Minutes):** This measures how much more or less experience a player has compared to their lane opponent at 15 minutes. Experience allows players to level up and unlock or upgrade abilities, so being ahead in experience can give a player an advantage in fights. I used StandardScaler to standardize this feature.
+- **`csdiffat15` (Creep Score Difference at 15 Minutes):** Creep Score (CS) measures the number of minions and jungle monsters a player has killed. Players with higher CS generally earn more gold, allowing them to purchase stronger items. I used QuantileTransformer to measure how a player's CS difference compares to others in the training data.
+
+My final model used the following four features:
+
+| Feature | Feature Type | Transformation |
+| --- | --- | --- |
+| `position` | Nominal | One-hot encoding |
+| `golddiffat15` | Quantitative | StandardScaler |
+| `xpdiffat15` | Quantitative | Median imputation and StandardScaler |
+| `csdiffat15` | Quantitative | Median imputation and QuantileTransformer |
+
+I filled missing XP and CS differences using their training medians and combined all preprocessing steps with logistic regression in a single sklearn Pipeline.
+
+### Hyperparameter Tuning
+
+I continued using logistic regression but tuned two hyperparameters:
+
+- **C:** Controls the strength of regularization. Smaller values apply stronger regularization, while larger values apply weaker regularization.
+- **Penalty:** Determines how the model penalizes its coefficients. I compared L1 and L2 because some of my features may contain similar information.
+
+| Hyperparameter | Values Tested | Best Value |
+| --- | --- | --- |
+| C | 0.01, 0.1, 1, 10, 100 | 100 |
+| Penalty | L1, L2 | L1 |
+
+I used GridSearchCV with 5-fold cross-validation to find the best combination based on accuracy. I used GroupKFold to keep players from the same game together during cross-validation. I also used the same training and testing sets from my baseline model to make the comparison fair.
+
+The best combination was C = 100 with an L1 penalty, which achieved a cross-validation accuracy of 65.93%.
+
+### Final Model Results
+
+| Evaluation Metric | Baseline Model | Final Model |
+| --- | --- | --- |
+| Training Accuracy | 65.82% | 65.94% |
+| Testing Accuracy | 65.47% | 65.96% |
+
+My final model was slightly better than my baseline model, with the testing accuracy increasing from 65.47% to 65.96%, an improvement of approximately 0.49 percentage points. I think one reason the improvement was so small is that gold, experience, and creep score are already related to each other.
+
+Even though the improvement was small, the final model correctly predicted more outcomes on the testing set. The training and testing accuracies were also very close, which suggests that my model is not overfitting much.
+
 ## Fairness Analysis
