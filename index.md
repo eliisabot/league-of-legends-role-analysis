@@ -266,6 +266,26 @@ This suggests that the observed difference could be explained by random variatio
 
 ## Framing a Prediction Problem
 
+I want to predict whether a player's team will win or lose a game based on how well they perform in mid or bot lane during the first 15 minutes.
+
+**Prediction Type:** Binary classification.
+
+**Response Variable:** `result` (1 for a win and 0 for a loss). I chose this variable because I ultimately want to know whether an early-game advantage translates into winning the game.
+
+**Evaluation Metric:** Accuracy. I chose accuracy over F1-score because my cleaned dataset contains an equal number of wins and losses (50% each), and I care about predicting both outcomes equally.
+
+**Time of Prediction:** 15 minutes into the game.
+
+At the time of prediction, I have access to the following features:
+
+- `position`: Player's role (mid or bot).
+- `side`: Blue or Red team.
+- `golddiffat15`: Gold difference at 15 minutes.
+- `xpdiffat15`: Experience difference at 15 minutes.
+- `csdiffat15`: Creep score difference at 15 minutes.
+
+I will not include total kills, deaths, or assists because these end-of-game statistics would not be available at the time of prediction. Including them would introduce data leakage.
+
 ## Baseline Model
 
 ## Final Model
