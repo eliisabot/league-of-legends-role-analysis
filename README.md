@@ -1,2 +1,21 @@
-# league-of-legends-role-analysis
-A data science analysis comparing mid lane and bot lane performance in professional League of Legends. Created for DSC 80 at UC San Diego.
+---
+title: "Bot or Mid: Which Role Carries More Often in Professional League of Legends?"
+---
+
+**By: [Your Name]**
+
+## Introduction
+
+## Data Cleaning and Exploratory Data Analysis
+
+## Assessment of Missingness
+
+## Hypothesis Testing
+
+## Framing a Prediction Problem
+
+## Baseline Model
+
+## Final Model
+
+## Fairness Analysis
